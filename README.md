@@ -28,6 +28,8 @@
 | **1** | **Установка среды разработки и запуск первого приложения на Jetpack Compose** | Android, Jetpack Compose, Material3, Kotlin | [📂 Исходники](lab1-hello-compose/app/src/main/java/com/example/hello/MainActivity.kt) | [📖 README](lab1-hello-compose/README.md) | [📝 REPORT](lab1-hello-compose/REPORT.md) | `Выполнено (10/10)` ✅ |
 | **2** | **Основы языка Kotlin. Решение задач** | Kotlin JVM, Null Safety, Collections, Coroutines, JUnit 5 | [📂 Исходники](lab2-kotlin-tasks/src/main/kotlin/tasks/) | [📖 README](lab2-kotlin-tasks/README.md) | [📝 REPORT](lab2-kotlin-tasks/REPORT.md) | `Выполнено (15/15)` ✅ |
 | **3** | **Пользовательский интерфейс в Jetpack Compose. Базовые компоненты** | Compose Layouts, State Management, Animation, Theming | [📂 Исходники](lab3-profile-compose/app/src/main/java/com/example/profile/ui/) | [📖 README](lab3-profile-compose/README.md) | [📝 REPORT](lab3-profile-compose/REPORT.md) | `Выполнено (11.5/11.5)` ✅ |
+| **4** | **Жизненный цикл Activity. Навигация и маршрутизация** | Navigation Compose, NavHost, Lifecycle, LazyColumn | [📂 Исходники](lab4-navigation-compose/app/src/main/java/com/example/navigation/) | [📖 README](lab4-navigation-compose/README.md) | [📝 REPORT](lab4-navigation-compose/REPORT.md) | `Выполнено (13/13)` ✅ |
+| **5** | **Архитектура Android-приложений. MVVM и StateFlow** | MVVM, StateFlow, ViewModel, Configuration Change | [📂 Исходники](lab5-mvvm-stateflow/app/src/main/java/com/example/counter/) | [📖 README](lab5-mvvm-stateflow/README.md) | [📝 REPORT](lab5-mvvm-stateflow/REPORT.md) | `Выполнено (12/12)` ✅ |
 
 ---
 
@@ -78,41 +80,77 @@
 
 ---
 
+### 🔹 [Лабораторная работа №4: Навигация и жизненный цикл Activity](lab4-navigation-compose/)
+- **Цель:** построение многоэкранного приложения с маршрутизацией, типизированной передачей аргументов и изучением фаз жизненного цикла Activity.
+- **Ключевые элементы реализации:**
+  - Навигационный граф [`NavGraph.kt`](lab4-navigation-compose/app/src/main/java/com/example/navigation/navigation/NavGraph.kt) с маршрутами `"user_list"`, `"user_detail/{userId}"` и `"user_edit/{userId}"`.
+  - Экран списка пользователей [`UserListScreen.kt`](lab4-navigation-compose/app/src/main/java/com/example/navigation/screens/UserListScreen.kt) на базе `LazyColumn`.
+  - Детальный экран пользователя [`UserDetailScreen.kt`](lab4-navigation-compose/app/src/main/java/com/example/navigation/screens/UserDetailScreen.kt) с кнопкой «Назад» (`popBackStack`) и всплывающим `Snackbar`.
+  - 3-й экран редактирования профиля [`UserEditScreen.kt`](lab4-navigation-compose/app/src/main/java/com/example/navigation/screens/UserEditScreen.kt) с валидацией ввода и обратным сохранением.
+  - Логирование всех фаз жизненного цикла Activity (`onCreate` → `onDestroy`) в [`MainActivity.kt`](lab4-navigation-compose/app/src/main/java/com/example/navigation/MainActivity.kt).
+  - Анимации перехода (`slideInHorizontally` + `fadeIn`).
+- **Файлы:**
+  - Документация: [`README.md`](lab4-navigation-compose/README.md) | [`REPORT.md`](lab4-navigation-compose/REPORT.md)
+
+---
+
+### 🔹 [Лабораторная работа №5: Архитектура MVVM и StateFlow](lab5-mvvm-stateflow/)
+- **Цель:** проектирование приложения в соответствии с промышленным стандартом MVVM (Model-View-ViewModel) и реактивными потоками StateFlow.
+- **Ключевые элементы реализации:**
+  - Неизменяемое состояние [`CounterState.kt`](lab5-mvvm-stateflow/app/src/main/java/com/example/counter/data/CounterState.kt) (счётчик, шаг, лимиты, история, загрузка).
+  - Уровень логики [`CounterViewModel.kt`](lab5-mvvm-stateflow/app/src/main/java/com/example/counter/viewmodel/CounterViewModel.kt) с инкапсулированным `MutableStateFlow` и методами `increment()`, `decrement()`, `reset()`, `setStep()`.
+  - UI-слой [`CounterScreen.kt`](lab5-mvvm-stateflow/app/src/main/java/com/example/counter/ui/CounterScreen.kt) с подпиской через `collectAsState()`.
+  - **Переживание поворота экрана:** данные счётчика и история не сбрасываются при изменении конфигурации устройства.
+  - Выбор дискретного шага (+1, +5, +10, +25) через `FilterChip`.
+  - Анимированная смена цифр через `AnimatedContent` и прогресс-бар достижения лимита.
+  - Горизонтальная лента истории последних значений (`LazyRow`).
+- **Файлы:**
+  - Документация: [`README.md`](lab5-mvvm-stateflow/README.md) | [`REPORT.md`](lab5-mvvm-stateflow/REPORT.md)
+
+---
+
 ## 📂 Структура репозитория
 
 ```
 mobile-dev-labs/
 ├── README.md                              # Главный файл документации репозитория
+├── LICENSE                                # Лицензия MIT
 ├── .gitignore                             # Исключения версионного контроля
 ├── Лабы/                                  # Исходные методические материалы курса
-│   ├── plan.md                            # Тематический план дисциплины
-│   ├── 0102_lab.md                        # Методичка к ЛР №1
-│   ├── 0202_lab.md                        # Методичка к ЛР №2
-│   └── 0302_lab.md                        # Методичка к ЛР №3
 │
-├── lab1-hello-compose/                    # Лабораторная работа №1 (Android Compose)
+├── lab1-hello-compose/                    # ЛР №1 (Android Compose Hello World)
 │   ├── app/src/main/java/com/example/hello/
-│   │   ├── MainActivity.kt
-│   │   └── ui/theme/
 │   ├── README.md
 │   └── REPORT.md
 │
-├── lab2-kotlin-tasks/                     # Лабораторная работа №2 (Kotlin JVM)
+├── lab2-kotlin-tasks/                     # ЛР №2 (Kotlin JVM задачи и Coroutines)
 │   ├── src/main/kotlin/
-│   │   ├── Main.kt
-│   │   └── tasks/
 │   ├── src/test/kotlin/
 │   ├── README.md
 │   └── REPORT.md
 │
-└── lab3-profile-compose/                  # Лабораторная работа №3 (Android Compose Profile)
-    ├── app/src/main/java/com/example/profile/
-    │   ├── MainActivity.kt
-    │   ├── data/User.kt
-    │   └── ui/
-    │       ├── ProfileScreen.kt
-    │       ├── components/
-    │       └── theme/
+├── lab3-profile-compose/                  # ЛР №3 (Android Compose Profile Screen)
+│   ├── app/src/main/java/com/example/profile/
+│   ├── README.md
+│   └── REPORT.md
+│
+├── lab4-navigation-compose/               # ЛР №4 (Navigation Compose & Lifecycle)
+│   ├── app/src/main/java/com/example/navigation/
+│   │   ├── navigation/NavGraph.kt
+│   │   ├── screens/
+│   │   │   ├── UserListScreen.kt
+│   │   │   ├── UserDetailScreen.kt
+│   │   │   └── UserEditScreen.kt
+│   │   └── MainActivity.kt
+│   ├── README.md
+│   └── REPORT.md
+│
+└── lab5-mvvm-stateflow/                   # ЛР №5 (MVVM, StateFlow & ViewModel)
+    ├── app/src/main/java/com/example/counter/
+    │   ├── data/CounterState.kt
+    │   ├── viewmodel/CounterViewModel.kt
+    │   ├── ui/CounterScreen.kt
+    │   └── MainActivity.kt
     ├── README.md
     └── REPORT.md
 ```
@@ -127,12 +165,11 @@ git clone https://github.com/TheLegendMaster2023/mobile-dev-labs.git
 cd mobile-dev-labs
 ```
 
-### 2. Запуск лабораторных работ на Android (ЛР №1 и ЛР №3)
-1. Запустите **Android Studio** (рекомендуется версия 2024.1+).
-2. Выберите пункт **Open** и откройте папку соответствующей работы: `lab1-hello-compose` или `lab3-profile-compose`.
-3. Дождитесь автоматической загрузки зависимостей Gradle.
-4. Выберите виртуальное устройство (эмулятор с API 24–34) или подключенный Android-смартфон в режиме отладки по USB.
-5. Нажмите комбинацию клавиш `Shift + F10` или кнопку **Run**.
+### 2. Запуск Android-проектов (ЛР №1, ЛР №3, ЛР №4, ЛР №5)
+1. Запустите **Android Studio** (версия 2024.1+).
+2. Выберите пункт **Open** и укажите папку нужной работы (например, `lab4-navigation-compose` или `lab5-mvvm-stateflow`).
+3. Дождитесь синхронизации Gradle.
+4. Выберите эмулятор (API 24–34) или подключенный Android-смартфон и нажмите **Run** (`Shift + F10`).
 
 ### 3. Запуск консольного проекта на Kotlin (ЛР №2)
 ```bash
@@ -147,11 +184,18 @@ cd lab2-kotlin-tasks
 
 ---
 
+## 📦 Готовые APK-файлы
+Все Android-приложения автоматически собираются через **GitHub Actions CI/CD** и доступны для скачивания на странице [Releases](https://github.com/TheLegendMaster2023/mobile-dev-labs/releases).
+
+---
+
 ## 📚 Методическое обеспечение
 - [Тематический план курса](Лабы/plan.md)
 - [Методические указания к лабораторной работе №1](Лабы/0102_lab.md)
 - [Методические указания к лабораторной работе №2](Лабы/0202_lab.md)
 - [Методические указания к лабораторной работе №3](Лабы/0302_lab.md)
+- [Методические указания к лабораторной работе №4](Лабы/0402_lab.md)
+- [Методические указания к лабораторной работе №5](Лабы/0502_lab.md)
 - [Официальная документация Android Developers](https://developer.android.com/)
 - [Официальный портал языка Kotlin](https://kotlinlang.org/)
 - [Руководство по Jetpack Compose](https://developer.android.com/jetpack/compose)

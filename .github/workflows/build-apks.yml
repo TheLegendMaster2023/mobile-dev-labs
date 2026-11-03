@@ -10,7 +10,7 @@ permissions:
 
 jobs:
   build:
-    name: Build Lab 1 and Lab 3 APKs
+    name: Build Labs 1, 3, 4, 5 APKs
     runs-on: ubuntu-latest
 
     steps:
@@ -40,6 +40,22 @@ jobs:
           mkdir -p ../dist
           cp app/build/outputs/apk/debug/app-debug.apk ../dist/Lab3-ProfileApp.apk
 
+      - name: Build Lab 4 (Navigation Compose)
+        working-directory: lab4-navigation-compose
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug --no-daemon --stacktrace
+          mkdir -p ../dist
+          cp app/build/outputs/apk/debug/app-debug.apk ../dist/Lab4-NavigationApp.apk
+
+      - name: Build Lab 5 (MVVM & StateFlow)
+        working-directory: lab5-mvvm-stateflow
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug --no-daemon --stacktrace
+          mkdir -p ../dist
+          cp app/build/outputs/apk/debug/app-debug.apk ../dist/Lab5-CounterMvvmApp.apk
+
       - name: Upload APKs as GitHub Artifact
         uses: actions/upload-artifact@v4
         with:
@@ -51,16 +67,18 @@ jobs:
         uses: softprops/action-gh-release@v2
         if: startsWith(github.ref, 'refs/tags/') || github.ref == 'refs/heads/main'
         with:
-          tag_name: v1.0.0
-          name: "Лабораторные работы 1 и 3 (APK)"
+          tag_name: v2.0.0
+          name: "Лабораторные работы 1, 3, 4, 5 (APK)"
           body: |
-            ## Сборка Android APK для лабораторных работ №1 и №3
+            ## Сборка Android APK для лабораторных работ №1, №3, №4 и №5
             **Студент:** Мухамеджанов Эльёр Тимурович (ПИН-б-о-24-1)
             **Дисциплина:** Программирование мобильных устройств
 
             ### Установочные файлы:
             - **`Lab1-HelloCompose.apk`** — Лабораторная работа №1 (Первое приложение на Jetpack Compose)
             - **`Lab3-ProfileApp.apk`** — Лабораторная работа №3 (Экран профиля на Jetpack Compose)
+            - **`Lab4-NavigationApp.apk`** — Лабораторная работа №4 (Навигация и жизненный цикл Activity)
+            - **`Lab5-CounterMvvmApp.apk`** — Лабораторная работа №5 (Архитектура MVVM и StateFlow)
 
             Скачайте нужный `.apk` файл прямо на Android-смартфон и установите!
           files: dist/*.apk
