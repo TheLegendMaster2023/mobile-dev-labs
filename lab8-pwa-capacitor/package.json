@@ -1,0 +1,21 @@
+{
+  "name": "pwa-todolist",
+  "version": "1.0.0",
+  "description": "PWA и гибридное Capacitor-приложение «Список задач» (ЛР №8)",
+  "author": "Мухамеджанов Эльёр Тимурович (ПИН-б-о-24-1 (2))",
+  "scripts": {
+    "build": "node scripts/build-www.js",
+    "start": "npx http-server . -p 3000",
+    "capacitor-add-android": "npx cap add android",
+    "capacitor-build": "npm run build && npx cap sync android",
+    "capacitor-open": "npx cap open android"
+  },
+  "dependencies": {
+    "@capacitor/android": "^6.1.2",
+    "@capacitor/core": "^6.1.2",
+    "@capacitor/device": "^6.0.1"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^6.1.2"
+  }
+}

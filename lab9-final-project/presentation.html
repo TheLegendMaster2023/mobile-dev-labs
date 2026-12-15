@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Защита проекта — Final To-Do Pro | Мухамеджанов Э.Т.</title>
+    <style>
+        :root {
+            --bg: #0f172a;
+            --card: #1e293b;
+            --accent: #38bdf8;
+            --accent2: #818cf8;
+            --text: #f8fafc;
+            --muted: #94a3b8;
+            --border: rgba(148, 163, 184, 0.2);
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: radial-gradient(circle at top right, #1e293b, #0f172a 70%);
+            color: var(--text);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            overflow: hidden;
+        }
+        .deck {
+            width: 100%;
+            max-width: 980px;
+            min-height: 560px;
+            background: rgba(30, 41, 59, 0.92);
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.45);
+            padding: 44px 48px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+        }
+        .slide { display: none; animation: fadeSlide 0.3s ease; }
+        .slide.active { display: block; }
+        @keyframes fadeSlide {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .badge {
+            display: inline-block;
+            padding: 6px 14px;
+            border-radius: 999px;
+            background: rgba(56, 189, 248, 0.15);
+            color: var(--accent);
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 16px;
+        }
+        h1 { font-size: 40px; line-height: 1.2; margin-bottom: 16px; background: linear-gradient(90deg, #38bdf8, #a78bfa); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        h2 { font-size: 30px; margin-bottom: 20px; color: #e2e8f0; }
+        p, li { font-size: 18px; line-height: 1.6; color: #cbd5e1; }
+        ul { padding-left: 24px; display: flex; flex-direction: column; gap: 10px; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-top: 16px; }
+        .box {
+            background: rgba(15, 23, 42, 0.65);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 18px;
+        }
+        .box h3 { font-size: 16px; color: var(--accent); margin-bottom: 8px; }
+        .box p { font-size: 14px; color: var(--muted); }
+        pre {
+            background: #0b1120;
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 18px;
+            font-size: 14px;
+            line-height: 1.5;
+            color: #7dd3fc;
+            overflow-x: auto;
+        }
+        table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 14px; }
+        th, td { padding: 10px 12px; border-bottom: 1px solid var(--border); text-align: left; }
+        th { color: var(--accent); }
+        .controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 28px;
+            padding-top: 16px;
+            border-top: 1px solid var(--border);
+        }
+        .btn {
+            background: rgba(56, 189, 248, 0.15);
+            color: var(--accent);
+            border: 1px solid rgba(56, 189, 248, 0.4);
+            padding: 10px 20px;
+            border-radius: 12px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .btn:hover { background: rgba(56, 189, 248, 0.28); }
+        .btn:disabled { opacity: 0.35; cursor: not-allowed; }
+        .progress-text { color: var(--muted); font-size: 14px; font-weight: 600; }
+        @media (max-width: 640px) {
+            .deck { padding: 24px 20px; min-height: 82vh; }
+            h1 { font-size: 28px; }
+            h2 { font-size: 22px; }
+            p, li { font-size: 15px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="deck">
+        <!-- Слайд 1 -->
+        <section class="slide active">
+            <span class="badge">Лабораторная работа №9 • Защита проекта</span>
+            <h1>Final To-Do Pro</h1>
+            <p style="font-size: 22px; color: #e2e8f0; margin-bottom: 28px;">
+                Мобильное приложение для управления задачами с локальной БД, сетевой синхронизацией и аналитикой
+            </p>
+            <div class="grid">
+                <div class="box">
+                    <h3>Студент</h3>
+                    <p>Мухамеджанов Эльёр Тимурович</p>
+                </div>
+                <div class="box">
+                    <h3>Группа и направление</h3>
+                    <p>ПИН-б-о-24-1 (2)<br>09.03.03 Прикладная информатика</p>
+                </div>
+                <div class="box">
+                    <h3>Дисциплина</h3>
+                    <p>Программирование мобильных устройств (2026 г.)</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Слайд 2 -->
+        <section class="slide">
+            <span class="badge">Слайд 2 / 7</span>
+            <h2>Цель и задачи проекта</h2>
+            <p style="margin-bottom: 18px;">
+                <strong>Цель:</strong> разработать надёжное Android-приложение для управления задачами, работающее в онлайн- и офлайн-режимах.
+            </p>
+            <ul>
+                <li>Спроектировать многослойную архитектуру <strong>MVVM + Clean Architecture</strong> (Presentation / Domain / Data).</li>
+                <li>Реализовать локальное хранилище данных на базе <strong>Room (SQLite + KSP)</strong>.</li>
+                <li>Подключить удалённый REST API (JSONPlaceholder) через <strong>Retrofit + OkHttp</strong>.</li>
+                <li>Обеспечить реактивное обновление UI с помощью <strong>Jetpack Compose + StateFlow</strong>.</li>
+                <li>Реализовать 3-экранную навигацию (<strong>Navigation Compose</strong>), юнит-тесты и CI/CD-сборку APK.</li>
+            </ul>
+        </section>
+
+        <!-- Слайд 3 -->
+        <section class="slide">
+            <span class="badge">Слайд 3 / 7</span>
+            <h2>Обоснование выбора технологического стека</h2>
+            <table>
+                <thead>
+                    <tr><th>Критерий</th><th>Натив (Kotlin + Compose)</th><th>Flutter / RN</th><th>PWA / Capacitor (ЛР №8)</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>Производительность</td><td>★★★★★ (максимальная)</td><td>★★★★☆</td><td>★★★☆☆ (WebView)</td></tr>
+                    <tr><td>Доступ к Android API</td><td>Полный, нативный</td><td>Через плагины/мосты</td><td>Ограниченный / плагины</td></tr>
+                    <tr><td>Типобезопасность БД</td><td>Room (проверка SQL)</td><td>Сторонние пакеты</td><td>IndexedDB / localStorage</td></tr>
+                    <tr><td>Долгосрочная поддержка</td><td>Официальный стек Google</td><td>Высокая</td><td>Зависит от браузера</td></tr>
+                </tbody>
+            </table>
+            <p style="margin-top: 16px; font-size: 16px;">
+                <strong>Выбор:</strong> Kotlin 2.0 + Jetpack Compose + Room + Retrofit — оптимальный баланс скорости разработки, надёжности и нативной производительности.
+            </p>
+        </section>
+
+        <!-- Слайд 4 -->
+        <section class="slide">
+            <span class="badge">Слайд 4 / 7</span>
+            <h2>Архитектура: MVVM + Clean Architecture</h2>
+            <pre>┌─────────────────────────────────────────────────────────────┐
+│  Presentation Layer (Jetpack Compose + Navigation Compose)  │
+│   TaskListScreen  │  TaskDetailScreen  │  StatsScreen       │
+│            ↓ collectAsState()        ↑ user events          │
+│       TaskViewModel (StateFlow&lt;TaskUiState&gt;, viewModelScope)│
+├─────────────────────────────────────────────────────────────┤
+│  Domain Layer (Чистый Kotlin, без Android-зависимостей)     │
+│   TaskUseCases (6 Use Cases) • Task • TaskRepository (API)  │
+├─────────────────────────────────────────────────────────────┤
+│  Data Layer (Single Source of Truth / Offline-First)        │
+│   TaskRepositoryImpl ──► Local: Room (TaskDao, AppDatabase) │
+│                      └──► Remote: Retrofit + OkHttp (API)   │
+└─────────────────────────────────────────────────────────────┘</pre>
+        </section>
+
+        <!-- Слайд 5 -->
+        <section class="slide">
+            <span class="badge">Слайд 5 / 7</span>
+            <h2>Демонстрация функциональности (3 экрана)</h2>
+            <div class="grid">
+                <div class="box">
+                    <h3>1. TaskListScreen</h3>
+                    <p>Поиск, фильтры (Все / Активные / Выполненные / Важные), Pull-to-Refresh, тёмная тема и индикатор синхронизации.</p>
+                </div>
+                <div class="box">
+                    <h3>2. TaskDetailScreen</h3>
+                    <p>Создание и редактирование задачи: заголовок, подробное описание, выбор приоритета (Low / Medium / High), статус.</p>
+                </div>
+                <div class="box">
+                    <h3>3. StatsScreen</h3>
+                    <p>Аналитика прогресса выполнения в процентах, счётчики активных, важных и синхронизированных задач.</p>
+                </div>
+            </div>
+            <p style="margin-top: 18px; font-size: 16px;">
+                📲 Готовый APK: <strong>Lab9-FinalToDoPro.apk</strong> (собран автоматически в GitHub Actions Releases).
+            </p>
+        </section>
+
+        <!-- Слайд 6 -->
+        <section class="slide">
+            <span class="badge">Слайд 6 / 7</span>
+            <h2>Трудности и инженерные решения</h2>
+            <div class="grid">
+                <div class="box">
+                    <h3>1. Офлайн-кеширование</h3>
+                    <p>Реализован паттерн Single Source of Truth: UI всегда читает Room Flow, а сеть обновляет базу в фоне.</p>
+                </div>
+                <div class="box">
+                    <h3>2. Отказоустойчивость сети</h3>
+                    <p>Обработка IOException через SyncResult.Error, Snackbar с кнопкой «Повторить» и офлайн-сохранение новых задач.</p>
+                </div>
+                <div class="box">
+                    <h3>3. Room + Kotlin 2.0</h3>
+                    <p>Переход с KAPT на процессор KSP 2.0.0-1.0.22 обеспечил быструю и чистую кодогенерацию.</p>
+                </div>
+                <div class="box">
+                    <h3>4. CI/CD сборка</h3>
+                    <p>Настроен GitHub Actions workflow: автоматическая компиляция APK и публикация в Releases.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Слайд 7 -->
+        <section class="slide">
+            <span class="badge">Слайд 7 / 7</span>
+            <h2>Выводы и перспективы развития</h2>
+            <ul>
+                <li><strong>Итог:</strong> систематизированы все темы курса — Kotlin, Compose, Navigation, MVVM, Clean Architecture, Room, Retrofit, PWA/Capacitor.</li>
+                <li><strong>Качество:</strong> доменный слой покрыт JUnit-тестами, код документирован KDoc, настроена автосборка APK.</li>
+                <li><strong>Перспективы развития:</strong>
+                    <ul>
+                        <li>Фоновая синхронизация через <strong>WorkManager</strong> и push-уведомления о дедлайнах.</li>
+                        <li>Внедрение зависимостей через <strong>Hilt / Koin</strong> и авторизация OAuth2.</li>
+                        <li>Кроссплатформенный выход на iOS через <strong>Kotlin / Compose Multiplatform</strong>.</li>
+                    </ul>
+                </li>
+            </ul>
+            <p style="margin-top: 20px; font-weight: 700; color: var(--accent);">Спасибо за внимание! Готов ответить на вопросы.</p>
+        </section>
+
+        <div class="controls">
+            <button class="btn" id="prevBtn">← Назад</button>
+            <span class="progress-text" id="counter">Слайд 1 из 7</span>
+            <button class="btn" id="nextBtn">Далее →</button>
+        </div>
+    </div>
+
+    <script>
+        const slides = Array.from(document.querySelectorAll('.slide'));
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        const counter = document.getElementById('counter');
+        let current = 0;
+
+        function update() {
+            slides.forEach((s, i) => s.classList.toggle('active', i === current));
+            counter.textContent = `Слайд ${current + 1} из ${slides.length}`;
+            prevBtn.disabled = current === 0;
+            nextBtn.disabled = current === slides.length - 1;
+        }
+
+        prevBtn.addEventListener('click', () => { if (current > 0) { current--; update(); } });
+        nextBtn.addEventListener('click', () => { if (current < slides.length - 1) { current++; update(); } });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight' || e.key === ' ') { if (current < slides.length - 1) { current++; update(); } }
+            if (e.key === 'ArrowLeft') { if (current > 0) { current--; update(); } }
+        });
+
+        let touchStartX = 0;
+        document.addEventListener('touchstart', (e) => touchStartX = e.changedTouches[0].screenX);
+        document.addEventListener('touchend', (e) => {
+            const dx = e.changedTouches[0].screenX - touchStartX;
+            if (dx < -40 && current < slides.length - 1) { current++; update(); }
+            if (dx > 40 && current > 0) { current--; update(); }
+        });
+
+        update();
+    </script>
+</body>
+</html>

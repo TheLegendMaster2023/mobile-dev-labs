@@ -10,7 +10,7 @@ permissions:
 
 jobs:
   build:
-    name: Build Labs 1, 3, 4, 5 APKs
+    name: Build & Test All Labs (1–9)
     runs-on: ubuntu-latest
 
     steps:
@@ -24,6 +24,11 @@ jobs:
           distribution: 'temurin'
           cache: gradle
 
+      - name: Set up Node.js 20 (for Lab 8 Capacitor)
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
       - name: Build Lab 1 (Hello Compose)
         working-directory: lab1-hello-compose
         run: |
@@ -31,6 +36,12 @@ jobs:
           ./gradlew assembleDebug --no-daemon --stacktrace
           mkdir -p ../dist
           cp app/build/outputs/apk/debug/app-debug.apk ../dist/Lab1-HelloCompose.apk
+
+      - name: Test Lab 2 (Kotlin Tasks)
+        working-directory: lab2-kotlin-tasks
+        run: |
+          chmod +x gradlew
+          ./gradlew test --no-daemon --stacktrace
 
       - name: Build Lab 3 (Profile Compose)
         working-directory: lab3-profile-compose
@@ -56,31 +67,73 @@ jobs:
           mkdir -p ../dist
           cp app/build/outputs/apk/debug/app-debug.apk ../dist/Lab5-CounterMvvmApp.apk
 
+      - name: Build Lab 6 (Room To-Do List)
+        working-directory: lab6-room-todolist
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug --no-daemon --stacktrace
+          mkdir -p ../dist
+          cp app/build/outputs/apk/debug/app-debug.apk ../dist/Lab6-RoomToDoList.apk
+
+      - name: Build Lab 7 (Retrofit + Room To-Do)
+        working-directory: lab7-retrofit-todolist
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug --no-daemon --stacktrace
+          mkdir -p ../dist
+          cp app/build/outputs/apk/debug/app-debug.apk ../dist/Lab7-RetrofitToDoList.apk
+
+      - name: Build Lab 8 (PWA + Capacitor Hybrid APK)
+        working-directory: lab8-pwa-capacitor
+        run: |
+          npm install
+          npm run build
+          npx cap add android
+          npx cap sync android
+          cd android
+          chmod +x gradlew
+          ./gradlew assembleDebug --no-daemon --stacktrace
+          mkdir -p ../../dist
+          cp app/build/outputs/apk/debug/app-debug.apk ../../dist/Lab8-PwaToDoList.apk
+
+      - name: Build & Test Lab 9 (Final Project Clean Architecture)
+        working-directory: lab9-final-project
+        run: |
+          chmod +x gradlew
+          ./gradlew testDebugUnitTest assembleDebug --no-daemon --stacktrace
+          mkdir -p ../dist
+          cp app/build/outputs/apk/debug/app-debug.apk ../dist/Lab9-FinalToDoPro.apk
+
       - name: Upload APKs as GitHub Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: Mobile-Labs-APKs
+          name: Mobile-Labs-All-APKs
           path: dist/*.apk
           retention-days: 30
 
-      - name: Publish GitHub Release with APKs
+      - name: Publish GitHub Release with All APKs
         uses: softprops/action-gh-release@v2
         if: startsWith(github.ref, 'refs/tags/') || github.ref == 'refs/heads/main'
         with:
-          tag_name: v2.0.0
-          name: "Лабораторные работы 1, 3, 4, 5 (APK)"
+          tag_name: v3.0.0
+          name: "Все лабораторные работы 1–9 (8 APK)"
           body: |
-            ## Сборка Android APK для лабораторных работ №1, №3, №4 и №5
-            **Студент:** Мухамеджанов Эльёр Тимурович (ПИН-б-о-24-1)
+            ## Полная сборка Android APK для всех лабораторных работ курса (ЛР №1–№9)
+            **Студент:** Мухамеджанов Эльёр Тимурович (ПИН-б-о-24-1 (2))  
+            **Направление:** 09.03.03 Прикладная информатика  
             **Дисциплина:** Программирование мобильных устройств
 
-            ### Установочные файлы:
-            - **`Lab1-HelloCompose.apk`** — Лабораторная работа №1 (Первое приложение на Jetpack Compose)
-            - **`Lab3-ProfileApp.apk`** — Лабораторная работа №3 (Экран профиля на Jetpack Compose)
-            - **`Lab4-NavigationApp.apk`** — Лабораторная работа №4 (Навигация и жизненный цикл Activity)
-            - **`Lab5-CounterMvvmApp.apk`** — Лабораторная работа №5 (Архитектура MVVM и StateFlow)
+            ### Установочные файлы (устанавливаются параллельно без конфликтов пакетов):
+            - **`Lab1-HelloCompose.apk`** — ЛР №1: Первое приложение на Jetpack Compose
+            - **`Lab3-ProfileApp.apk`** — ЛР №3: Экран профиля на Jetpack Compose
+            - **`Lab4-NavigationApp.apk`** — ЛР №4: Навигация и жизненный цикл Activity
+            - **`Lab5-CounterMvvmApp.apk`** — ЛР №5: Архитектура MVVM и StateFlow
+            - **`Lab6-RoomToDoList.apk`** — ЛР №6: Список задач с локальной БД Room
+            - **`Lab7-RetrofitToDoList.apk`** — ЛР №7: Список задач с сетью Retrofit + кеш Room
+            - **`Lab8-PwaToDoList.apk`** — ЛР №8: Гибридное PWA-приложение на Capacitor 6
+            - **`Lab9-FinalToDoPro.apk`** — ЛР №9: Итоговый проект (Clean Architecture + MVVM + Room + Retrofit + Navigation)
 
-            Скачайте нужный `.apk` файл прямо на Android-смартфон и установите!
+            *(Юнит-тесты для ЛР №2 и ЛР №9 автоматически пройдены в CI)*
           files: dist/*.apk
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
